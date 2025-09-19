@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+    <form>
+      <input type="number" id="n">
+      <button type="button" onclick="add()">Добавить</button>
+      <button type="button" onclick="calc()">Высчитать</button>
+    </form>
+    <script type="text/javascript">
+    var arr = [];
+    function add() {
+      arr.push(Number(document.getElementById('n').value));
+      console.log(arr);
+    }
+    function calc() {
+      let minIndex = arr.indexOf(Math.min(...arr));
+      let maxIndex = arr.indexOf(Math.max(...arr));
+      [arr[minIndex], arr[maxIndex]] = [arr[maxIndex], arr[minIndex]];
+      document.writeln(arr);
+    }
+    </script>
+  </body>
+</html>
